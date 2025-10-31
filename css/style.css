@@ -1,0 +1,460 @@
+/* ===== General ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: #f8f9fa; color: #222; }
+.container { width: 90%; max-width: 1200px; margin: auto; }
+
+/* ===== Header ===== */
+.site-header {
+  background: #000;
+  color: #fff;
+  padding: 15px 0;
+}
+.brand { font-size: 1.5rem; font-weight: 600; }
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+.main-nav a {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.main-nav a:hover { color: #ffcc00; }
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+.dropbtn {
+  background: none;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background: #fff;
+  min-width: 150px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.dropdown-content a {
+  display: block;
+  padding: 10px;
+  color: #000;
+  text-decoration: none;
+}
+.dropdown-content a:hover { background: #ffcc00; color: #000; }
+.dropdown:hover .dropdown-content { display: block; }
+
+
+
+
+
+/* ===== Header ===== */
+.site-header {
+  background: #000;
+  color: #fff;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.main-nav a,
+.dropbtn {
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+  padding: 8px 12px;
+}
+
+.main-nav a:hover,
+.dropbtn:hover {
+  color: #ffcc00;
+}
+
+/* Dropdown Container */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Button */
+.dropbtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Dropdown Menu */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  min-width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 999;
+}
+
+/* Dropdown Items */
+.dropdown-content a {
+  display: block;
+  padding: 12px 16px;
+  color: #000;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+/* Keep dropdown visible while hovering */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Smooth dropdown animation */
+.dropdown-content {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+
+
+
+
+
+
+/* ===== Dropdowns ===== */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Menu box */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #fff;
+  min-width: 180px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  overflow: hidden;
+  z-index: 999;
+}
+
+/* Dropdown links */
+.dropdown-content a {
+  display: block;
+  padding: 12px 16px;
+  color: #000;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.dropdown-content a:hover {
+  background: #ffcc00;
+  color: #000;
+}
+
+/* Keep open when hovered */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Add fade + slide animation */
+.dropdown-content {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.dropdown:hover .dropdown-content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Slider ===== */
+.slider {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.slide.active { opacity: 1; }
+
+
+
+
+
+ /* ===== Features Section ===== */
+.features {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 50px;
+  flex-wrap: wrap; /* ensures responsiveness */
+}
+
+/* ===== Feature Cards ===== */
+.card {
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  flex: 1 1 300px; /* responsive: min 300px width */
+  max-width: 350px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card h3 {
+  color: #0077b6;
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+
+.card p {
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Hover Effect */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+  background-color: #f8faff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .features {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card {
+    width: 90%;
+  }
+}
+
+
+
+/* ===== Footer ===== */
+footer {
+  background-color: #002244;
+  color: #fff;
+  padding: 50px 10%;
+  font-family: "Poppins", sans-serif;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.foot div {
+  flex: 1 1 220px;
+}
+
+.footer-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.brand strong {
+  font-size: 1.3rem;
+  color: #ffd700;
+}
+
+.brand p {
+  font-size: 0.95rem;
+  color: #ddd;
+}
+
+.foot strong {
+  display: block;
+  font-size: 1.1rem;
+  color: #ffd700;
+  margin-bottom: 10px;
+}
+
+.foot p a {
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.8;
+  transition: color 0.3s;
+}
+
+.foot p a:hover {
+  color: #ffd700;
+}
+
+/* ===== Social Icons ===== */
+.social a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 1.2rem;
+  color: #fff;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social a:hover {
+  color: #ffd700;
+  transform: scale(1.1);
+}
+
+/* ===== Copyright ===== */
+.copyright {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff33;
+  margin-top: 30px;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .foot {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .social a {
+    margin: 0 8px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== Logo & Brand Styling ===== */
+.logo-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 150%;
+  height: 15vh;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  padding: 4px;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/staff-portal.css">
+  <title>Staff Portal - SIM Sales</title>
+  <style>
+    
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0056b3;
+      color: white;
+      padding: 15px 25px;
+      border-bottom: 4px solid #004095;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      margin: 0;
+    }
+
+    #logoutBtn {
+      background: #dc3545;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    #logoutBtn:hover {
+      background: #b02a37;
+    }
+
+    h2 {
+      color: #0056b3;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #saleMsg {
+      margin-top: 10px;
+      font-weight: bold;
+      color: green;
+    }
+
+    #notice {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ff8800;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #007bff;
+      color: white;
+    }
+
+    #salesSummary {
+      margin-top: 15px;
+      background: #e9f5ff;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+   
+  </style>
+</head>
+
+
+
+    <header class="site-header">
+    <div class="container">
+    <!-- Logo and brand -->
+    <div class="logo-brand">
+      <img src="./images/LOGO1.png" alt="SIM Logo" class="logo">
+      <h1 class="brand"></h1>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="customer-Login.html">Customer Login</a>
+
+      <!-- SIMs Dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">Sims ▾</button>
+        <div class="dropdown-content">
+          <a href="mtn-sim.html">MTN SIM</a>
+          <a href="airtel-sim.html">Airtel SIM</a>
+          <a href="glo-sim.html">Glo SIM</a>
+          <a href="9mobile-sim.html">9mobile SIM</a>
+        </div>
+      </div>
+
+      <!-- Staff Dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">Staff ▾</button>
+        <div class="dropdown-content">
+          <a href="staff-login.html">Staff Login</a>
+          <a href="staff-portal.html">Staff Portal</a>
+          <a href="dital-system.html">Digital System</a>
+          <a href="record-sale.html">Record-Sale</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+
+<!-- Hero Slider -->
+<div class="slider">
+  <div class="slide" style="background-image: url('./images/nin1.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/nin2.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/nin3.jpg');"></div>
+</div>
+
+
+
+<body>
+  <header>
+    <h1 id="welcome">Welcome!</h1>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Generate Passcode</h2>
+      <button id="generatePass">Generate 6-Digit Code</button>
+      <p id="newPass"></p>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Record a New Sale</h2>
+      <form id="manualSaleForm">
+        <div class="form-group">
+          <label for="custName">Customer Name:</label>
+          <input type="text" id="custName" required placeholder="Enter customer name" />
+        </div>
+
+        <div class="form-group">
+          <label for="simType">SIM Type:</label>
+          <select id="simType" required>
+            <option value="">Select SIM Type</option>
+            <option value="MTN">MTN</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Glo">Glo</option>
+            <option value="9mobile">9mobile</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">Amount (₦):</label>
+          <input type="number" id="amount" required placeholder="Enter amount" />
+        </div>
+
+        <button type="submit">Submit Sale</button>
+        <p id="saleMsg"></p>
+      </form>
+    </section>
+
+    <hr />
+
+    <section>
+      <h2>Sales Summary</h2>
+      <div id="salesSummary">
+        <p>Total Sales: <strong>0</strong></p>
+        <p>Total Amount: <strong>₦0</strong></p>
+      </div>
+      <button id="exportSalesCSV">Export Sales CSV</button>
+      <p id="notice"></p>
+    </section>
+
+    <section>
+      <h2>Sales Table</h2>
+      <table id="salesTable">
+        <thead>
+          <tr>
+            <th>Staff</th>
+            <th>Customer</th>
+            <th>SIM Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Receipt</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+
+
+
+
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    // Elements (grab once)
+    const welcomeEl = document.getElementById("welcome");
+    const generateBtn = document.getElementById("generatePass");
+    const newPassEl = document.getElementById("newPass");
+    const manualSaleForm = document.getElementById("manualSaleForm");
+    const custNameEl = document.getElementById("custName");
+    const simTypeEl = document.getElementById("simType");
+    const amountEl = document.getElementById("amount");
+    const saleMsgEl = document.getElementById("saleMsg");
+    const salesSummaryEl = document.getElementById("salesSummary");
+    const exportBtn = document.getElementById("exportSalesCSV");
+    const noticeEl = document.getElementById("notice");
+    const salesTableBody = document.querySelector("#salesTable tbody");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    // Sanity check: if a required element is missing, log and bail for that feature
+    if (!welcomeEl) console.warn("Missing element: #welcome");
+    if (!generateBtn) console.warn("Missing element: #generatePass");
+    if (!manualSaleForm) console.warn("Missing element: #manualSaleForm");
+    if (!custNameEl) console.warn("Missing element: #custName");
+    if (!simTypeEl) console.warn("Missing element: #simType");
+    if (!amountEl) console.warn("Missing element: #amount");
+    if (!saleMsgEl) console.warn("Missing element: #saleMsg");
+    if (!salesSummaryEl) console.warn("Missing element: #salesSummary");
+    if (!exportBtn) console.warn("Missing element: #exportSalesCSV");
+    if (!noticeEl) console.warn("Missing element: #notice");
+    if (!salesTableBody) console.warn("Missing element: #salesTable tbody");
+    if (!logoutBtn) console.warn("Missing element: #logoutBtn");
+
+    // Welcome
+    const staffName = localStorage.getItem("staffName") || "Admin";
+    if (welcomeEl) welcomeEl.textContent = `Welcome, ${staffName}!`;
+
+    // Generate passcode
+    if (generateBtn && newPassEl) {
+      generateBtn.addEventListener("click", () => {
+        const code = Math.floor(100000 + Math.random() * 900000);
+        newPassEl.textContent = `Generated Passcode: ${code}`;
+      });
+    }
+
+    // Sales array and export button initial state
+    const sales = [];
+    if (exportBtn) {
+      exportBtn.disabled = true;
+      exportBtn.style.opacity = "0.6";
+      exportBtn.style.cursor = "not-allowed";
+    }
+
+    // Helper: update summary + enable export when sales exist
+    function updateSummary() {
+      const totalSales = sales.length;
+      const totalAmount = sales.reduce((acc, s) => acc + (s.amount || 0), 0);
+      if (salesSummaryEl) {
+        salesSummaryEl.innerHTML = `
+          <p>Total Sales: <strong>${totalSales}</strong></p>
+          <p>Total Amount: <strong>₦${totalAmount.toLocaleString()}</strong></p>
+        `;
+      }
+      if (exportBtn) {
+        if (totalSales > 0) {
+          exportBtn.disabled = false;
+          exportBtn.style.opacity = "1";
+          exportBtn.style.cursor = "pointer";
+        } else {
+          exportBtn.disabled = true;
+          exportBtn.style.opacity = "0.6";
+          exportBtn.style.cursor = "not-allowed";
+        }
+      }
+    }
+
+    // Add sale row helper
+    function addSaleRow(sale) {
+      if (!salesTableBody) return;
+      const safeAmount = Number.isFinite(sale.amount) ? sale.amount : 0;
+      const row = `<tr>
+        <td>${sale.staff}</td>
+        <td>${sale.custName}</td>
+        <td>${sale.simType}</td>
+        <td>₦${safeAmount}</td>
+        <td>${sale.date}</td>
+        <td>${sale.receipt}</td>
+      </tr>`;
+      salesTableBody.insertAdjacentHTML("beforeend", row);
+    }
+
+    // Handle manual sale submission
+    if (manualSaleForm) {
+      manualSaleForm.addEventListener("submit", e => {
+        e.preventDefault();
+        // Basic validation
+        const custName = custNameEl ? custNameEl.value.trim() : "";
+        const simType = simTypeEl ? simTypeEl.value : "";
+        const amountRaw = amountEl ? amountEl.value : "";
+        const amount = parseFloat(amountRaw);
+
+        if (!custName) {
+          if (saleMsgEl) { saleMsgEl.style.color = "orange"; saleMsgEl.textContent = "Please enter customer name."; }
+          return;
+        }
+        if (!simType) {
+          if (saleMsgEl) { saleMsgEl.style.color = "orange"; saleMsgEl.textContent = "Please select SIM type."; }
+          return;
+        }
+        if (!Number.isFinite(amount) || amount <= 0) {
+          if (saleMsgEl) { saleMsgEl.style.color = "orange"; saleMsgEl.textContent = "Please enter a valid amount."; }
+          return;
+        }
+
+        const staff = staffName;
+        const date = new Date().toLocaleString();
+        const receipt = "R" + Math.floor(100000 + Math.random() * 900000);
+
+        const sale = { staff, custName, simType, amount, date, receipt };
+        sales.push(sale);
+        addSaleRow(sale);
+
+        // Reset form and UI feedback
+        manualSaleForm.reset();
+        if (saleMsgEl) { saleMsgEl.style.color = "green"; saleMsgEl.textContent = "✅ Sale recorded successfully!"; }
+        if (noticeEl) { noticeEl.style.display = "none"; }
+
+        updateSummary();
+      });
+    }
+
+    // Export CSV (no alerts)
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        if (!sales.length) {
+          if (noticeEl) { noticeEl.textContent = "⚠️ No sales data to export yet."; noticeEl.style.display = "block"; }
+          return;
+        }
+        let csv = "Staff,Customer,SIM,Amount,Date,Receipt\n";
+        sales.forEach(s => {
+          // Escape commas in names if needed
+          const cust = `"${String(s.custName).replace(/"/g, '""')}"`;
+          csv += `${s.staff},${cust},${s.simType},${s.amount},${s.date},${s.receipt}\n`;
+        });
+        const blob = new Blob([csv], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "sales.csv";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        if (noticeEl) { noticeEl.textContent = "✅ Sales exported successfully!"; noticeEl.style.display = "block"; }
+      });
+    }
+
+    // Logout
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        localStorage.removeItem("staffName");
+        // navigate to login page
+        window.location.href = "staff-login.html";
+      });
+    }
+
+    // initial summary render
+    updateSummary();
+
+  } catch (err) {
+    // Unexpected runtime error — log it for debugging
+    console.error("Unexpected error in staff-portal script:", err);
+    // Optional: show a non-blocking notice to user
+    const notice = document.getElementById("notice");
+    if (notice) { notice.textContent = "An internal script error occurred. See console."; notice.style.display = "block"; }
+  }
+});
+</script>
+
+
+ 
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <img src="images/LOGO1.png" alt="NIN & SIM Logo" class="footer-logo">
+      <strong>NIN & SIM Registrations</strong>
+      <p>Connecting Identities • Empowering Communication</p>
+    </div>
+
+    <div>
+      <strong>Services</strong>
+      <p>
+        <a href="mtn-sim.html">MTN SIM</a><br>
+        <a href="airtel-sim.html">Airtel SIM</a><br>
+        <a href="glo-sim.html">Glo SIM</a><br>
+        <a href="9mobile-sim.html">9mobile SIM</a><br>
+        <a href="nin.html">NIN Registration</a><br>
+        <a href="sim-swap.html">SIM Swap</a>
+      </p>
+    </div>
+
+    <div>
+      <strong>Company</strong>
+      <p>
+        <a href="index.html">Home</a><br>
+        <a href="about.html">About</a><br>
+        <a href="contact.html">Contact</a><br>
+        <a href="login.html">Customer Login</a><br>
+        <a href="staff-login.html">Staff Portal</a>
+      </p>
+    </div>
+
+    <div class="social">
+      <strong>Connect with Us</strong>
+      <p>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/2348034141117" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> NIN & SIM Registrations. All rights reserved.
+  </div>
+</footer>
+
+
+
+
+
+ <script src="./Js/staff-portal.js"></script>
+</body>
+</html>

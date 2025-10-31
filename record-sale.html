@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Record SIM Sale</title>
+  <link rel="stylesheet" href="./css/record-sale.css" />
+</head>
+<body>
+
+
+
+    <!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="container">
+    <div class="logo-brand">
+      <img src="./images/LOGO1.png" alt="SIM Logo" class="logo">
+      <h1 class="brand"></h1>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="customer-Login.html">Customer Login</a>
+
+      <div class="dropdown">
+        <button class="dropbtn">Sims ▾</button>
+        <div class="dropdown-content">
+          <a href="mtn-sim.html">MTN SIM</a>
+          <a href="airtel-sim.html">Airtel SIM</a>
+          <a href="glo-sim.html">Glo SIM</a>
+          <a href="9mobile-sim.html">9mobile SIM</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">Staff ▾</button>
+        <div class="dropdown-content">
+          <a href="staff-login.html">Staff Login</a>
+          <a href="staff-portal.html">Staff Portal</a>
+          <a href="dital-system.html">Digital System</a>
+          <a href="record-sale.html">Record-Sale</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+
+<!-- Hero Slider -->
+<div class="slider">
+  <div class="slide" style="background-image: url('./images/nin1.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/nin2.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/nin3.jpg');"></div>
+</div>
+  
+
+
+
+
+
+  <main class="container">
+    <section class="form-section">
+      <h2>Record a New Sale</h2>
+      <form id="saleForm">
+        <div class="form-group">
+          <label for="staffName">Staff Name:</label>
+          <input type="text" id="staffName" required placeholder="Enter staff name" />
+        </div>
+
+        <div class="form-group">
+          <label for="simType">SIM Type:</label>
+          <select id="simType" required>
+            <option value="">Select SIM</option>
+            <option value="MTN">MTN</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Glo">Glo</option>
+            <option value="9mobile">9mobile</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Quantity Sold:</label>
+          <input type="number" id="quantity" required min="1" placeholder="Enter quantity" />
+        </div>
+
+        <div class="form-group">
+          <label for="price">Price per SIM (₦):</label>
+          <input type="number" id="price" required min="0" placeholder="Enter price" />
+        </div>
+
+        <button type="submit" class="submit-btn">Record Sale</button>
+      </form>
+    </section>
+
+    <section class="record-section">
+      <h2>Sales History</h2>
+      <table id="salesTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Staff</th>
+            <th>SIM Type</th>
+            <th>Quantity</th>
+            <th>Price (₦)</th>
+            <th>Total (₦)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Sales records will appear here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+
+
+
+
+  <script>
+    const form = document.getElementById('saleForm');
+    const tableBody = document.querySelector('#salesTable tbody');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const staffName = document.getElementById('staffName').value;
+      const simType = document.getElementById('simType').value;
+      const quantity = parseInt(document.getElementById('quantity').value);
+      const price = parseFloat(document.getElementById('price').value);
+      const total = quantity * price;
+      const date = new Date().toLocaleString();
+
+      const row = `
+        <tr>
+          <td>${date}</td>
+          <td>${staffName}</td>
+          <td>${simType}</td>
+          <td>${quantity}</td>
+          <td>${price.toLocaleString()}</td>
+          <td>${total.toLocaleString()}</td>
+        </tr>
+      `;
+
+      tableBody.insertAdjacentHTML('beforeend', row);
+      form.reset();
+    });
+  </script>
+
+
+
+
+
+
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <img src="images/LOGO1.png" alt="NIN & SIM Logo" class="footer-logo">
+      <strong>NIN & SIM Registrations</strong>
+      <p>Connecting Identities • Empowering Communication</p>
+    </div>
+
+    <div>
+      <strong>Services</strong>
+      <p>
+        <a href="mtn-sim.html">MTN SIM</a><br>
+        <a href="airtel-sim.html">Airtel SIM</a><br>
+        <a href="glo-sim.html">Glo SIM</a><br>
+        <a href="9mobile-sim.html">9mobile SIM</a><br>
+        <a href="nin.html">NIN Registration</a><br>
+        <a href="sim-swap.html">SIM Swap</a>
+      </p>
+    </div>
+
+    <div>
+      <strong>Company</strong>
+      <p>
+        <a href="index.html">Home</a><br>
+        <a href="about.html">About</a><br>
+        <a href="contact.html">Contact</a><br>
+        <a href="login.html">Customer Login</a><br>
+        <a href="staff-login.html">Staff Portal</a>
+      </p>
+    </div>
+
+    <div class="social">
+      <strong>Connect with Us</strong>
+      <p>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/2348034141117" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> NIN & SIM Registrations. All rights reserved.
+  </div>
+</footer>
+
+
+
+
+<script src="./Js/record-sale.js"></script>
+</body>
+</html>

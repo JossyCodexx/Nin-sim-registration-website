@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<title>Digital System — NIN Connect Hub</title>
+<link rel="stylesheet" href="./css/dital-system.css">
+<style>
+   body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fa;
+    color: #333;
+    margin: 0;
+  }
+
+  header {
+    background: #004aad;
+    color: #fff;
+    padding: 15px 0;
+  }
+
+  header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    margin: auto;
+  } 
+
+  h1, h2 {
+    margin: 10px 0;
+  }
+
+  main {
+    width: 90%;
+    margin: 20px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  label {
+    display: block;
+    margin-top: 12px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    background: #004aad;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+
+  button:hover {
+    background: #003780;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  table th, table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+
+  #msg, #notice {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 6px;
+  }
+
+  #msg {
+    background: #d1f7c4;
+    color: #2a7a00;
+  }
+
+  #notice {
+    background: #ffe0b3;
+    color: #9b4500;
+  }
+
+</style>
+</head>
+<body>
+
+
+
+  
+<!-- ===== Header ===== -->
+<header class="site-header">
+  <div class="container">
+    <div class="logo-brand">
+      <img src="./images/LOGO1.png" alt="SIM Logo" class="logo">
+      <h1 class="brand"></h1>
+    </div>
+
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="customer-Login.html">Customer-Login</a>
+
+      <div class="dropdown">
+        <button class="dropbtn">Sims ▾</button>
+        <div class="dropdown-content">
+          <a href="mtn-sim.html">MTN SIM</a>
+          <a href="airtel-sim.html">Airtel SIM</a>
+          <a href="glo-sim.html">Glo SIM</a>
+          <a href="9mobile-sim.html">9mobile SIM</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <button class="dropbtn">Staff ▾</button>
+        <div class="dropdown-content">
+          <a href="staff-login.html">Staff Login</a>
+          <a href="staff-portal.html">Staff Portal</a>
+          <a href="dital-system.html">Digital System</a>
+          <a href="record-sale.html">Record-Sale</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+<header>
+  <div class="container">
+    <h1>NIN Connect Hub — Digital System</h1>
+    <div>
+      <span id="welcome"></span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</header> 
+
+
+
+
+
+  
+<!-- Hero Slider -->
+<div class="slider">
+  <div class="slide" style="background-image: url('./images/nin1.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/nin2.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/nin3.jpg');"></div>
+</div>
+ 
+
+<main>
+  <h2>Record New Registration</h2>
+
+  <div id="msg"></div>
+  <div id="notice"></div>
+
+  <form id="regForm">
+    <label>Customer Name
+      <input type="text" id="regName" required>
+    </label>
+    <label>NIN Number
+      <input type="text" id="regNIN" required>
+    </label>
+    <label>SIM Type
+      <select id="regSimType">
+        <option>MTN</option>
+        <option>Airtel</option>
+        <option>Glo</option>
+        <option>9mobile</option>
+      </select>
+    </label>
+    <label>SIM Number
+      <input type="text" id="regSimNumber" required>
+    </label>
+    <label>Fee Collected (₦)
+      <input type="number" id="regFee" required>
+    </label>
+    <button type="submit">Save Registration</button>
+  </form>
+
+  <div style="margin-top:15px;">
+    <button id="exportRegsCSV">Export Registrations CSV</button>
+  </div>
+
+  <h3>Registrations Table</h3>
+  <table id="regTable">
+    <thead>
+      <tr>
+        <th>Staff</th>
+        <th>Name</th>
+        <th>NIN</th>
+        <th>SIM</th>
+        <th>Amount</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div id="summary" style="margin-top:15px; font-weight:600;"></div>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Load staff name
+  const staffName = localStorage.getItem("staffName") || "Admin";
+  document.getElementById("welcome").textContent = `Welcome, ${staffName}!`;
+
+  const registrations = [];
+
+  const msg = document.getElementById("msg");
+  const notice = document.getElementById("notice");
+  const summary = document.getElementById("summary");
+  const tbody = document.querySelector("#regTable tbody");
+
+  // Handle registration form
+  document.getElementById("regForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("regName").value.trim();
+    const nin = document.getElementById("regNIN").value.trim();
+    const simType = document.getElementById("regSimType").value;
+    const simNumber = document.getElementById("regSimNumber").value.trim();
+    const fee = parseFloat(document.getElementById("regFee").value);
+    const date = new Date().toLocaleString();
+
+    registrations.push({ staff: staffName, name, nin, simType, simNumber, fee, date });
+
+    // Add to table
+    const row = `
+      <tr>
+        <td>${staffName}</td>
+        <td>${name}</td>
+        <td>${nin}</td>
+        <td>${simType} (${simNumber})</td>
+        <td>₦${fee.toLocaleString()}</td>
+        <td>${date}</td>
+      </tr>
+    `;
+    tbody.insertAdjacentHTML("beforeend", row);
+
+    msg.textContent = "✅ Registration saved successfully!";
+    msg.style.display = "block";
+    notice.style.display = "none";
+    document.getElementById("regForm").reset();
+    updateSummary();
+  });
+
+  // Summary update
+  function updateSummary() {
+    const totalRegs = registrations.length;
+    const totalFees = registrations.reduce((sum, r) => sum + r.fee, 0);
+    summary.innerHTML = `
+      <p>Total Registrations: <strong>${totalRegs}</strong></p>
+      <p>Total Fees: <strong>₦${totalFees.toLocaleString()}</strong></p>
+    `;
+  }
+
+  // Export CSV
+  document.getElementById("exportRegsCSV").addEventListener("click", () => {
+    if (!registrations.length) {
+      notice.textContent = "⚠️ No registrations to export yet.";
+      notice.style.display = "block";
+      return;
+    }
+
+    let csv = "Staff,Name,NIN,SIM,Amount,Date\n";
+    registrations.forEach(r => {
+      csv += `${r.staff},${r.name},${r.nin},${r.simType} (${r.simNumber}),${r.fee},${r.date}\n`;
+    });
+
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "registrations.csv";
+    a.click();
+
+    notice.textContent = "✅ Registrations exported successfully!";
+    notice.style.display = "block";
+  });
+
+  // Logout button
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem("staffName");
+    window.location.href = "staff-login.html";
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <img src="images/LOGO1.png" alt="NIN & SIM Logo" class="footer-logo">
+      <strong>NIN & SIM Registrations</strong>
+      <p>Connecting Identities • Empowering Communication</p>
+    </div>
+
+    <div>
+      <strong>Services</strong>
+      <p>
+        <a href="mtn-sim.html">MTN SIM</a><br>
+        <a href="airtel-sim.html">Airtel SIM</a><br>
+        <a href="glo-sim.html">Glo SIM</a><br>
+        <a href="9mobile-sim.html">9mobile SIM</a><br>
+        <a href="nin.html">NIN Registration</a><br>
+        <a href="sim-swap.html">SIM Swap</a>
+      </p>
+    </div>
+
+    <div>
+      <strong>Company</strong>
+      <p>
+        <a href="index.html">Home</a><br>
+        <a href="about.html">About</a><br>
+        <a href="contact.html">Contact</a><br>
+        <a href="login.html">Customer Login</a><br>
+        <a href="staff-login.html">Staff Portal</a>
+      </p>
+    </div>
+
+    <div class="social">
+      <strong>Connect with Us</strong>
+      <p>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/2348034141117" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> NIN & SIM Registrations. All rights reserved.
+  </div>
+</footer>
+
+<script src="./Js/dital-system.js"></script>
+
+</body>
+</html>

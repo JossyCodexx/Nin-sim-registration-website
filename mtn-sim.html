@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<title>MTN SIMs</title>
+<link rel="stylesheet" href="./css/mtn-sim.css">
+</head>
+<body>
+
+
+    <header class="site-header">
+    <div class="container">
+    <!-- Logo and brand -->
+    <div class="logo-brand">
+      <img src="./images/LOGO1.png" alt="SIM Logo" class="logo">
+      <h1 class="brand"></h1>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="customer-Login.html">Customer Login</a>
+
+      <!-- SIMs Dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">Sims ▾</button>
+        <div class="dropdown-content">
+          <a href="mtn-sim.html">MTN SIM</a>
+          <a href="airtel-sim.html">Airtel SIM</a>
+          <a href="glo-sim.html">Glo SIM</a>
+          <a href="9mobile-sim.html">9mobile SIM</a>
+        </div>
+      </div>
+
+      <!-- Staff Dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">Staff ▾</button>
+        <div class="dropdown-content">
+          <a href="staff-login.html">Staff Login</a>
+          <a href="staff-portal.html">Staff Portal</a>
+          <a href="dital-system.html">Digital System</a>
+          <a href="record-sale.html">Record-Sale</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+
+
+<!-- Hero Slider -->
+<div class="slider">
+  <div class="slide" style="background-image: url('./images/mtn1.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/mtn2.jpg');"></div>
+  <div class="slide" style="background-image: url('./images/mtn3.jpg');"></div>
+</div>
+
+<main class="container">
+  <h2>Available MTN SIM Cards</h2>
+  <p>Staff must <a href="staff-login.html">login</a> before recording sales.</p>
+
+  <section class="sim-grid">
+    <!-- SIM Card 1 -->
+    <div class="sim-card">
+      <img src="./images/mtn-sim1.jpg" alt="MTN SIM 1">
+      <h3>MTN SIM — Standard</h3>
+      <p>₦500 — Includes bonus data and talktime.</p>
+     <a href="record-sale.html" class="buy-btn">Record Sale</a>
+    </div>
+
+    <!-- SIM Card 2 -->
+    <div class="sim-card">
+      <img src="./images/mtn-sim2.jpg" alt="MTN SIM 2">
+      <h3>MTN SIM — 4G LTE</h3>
+      <p>₦700 — Fast browsing and calls.</p>
+      <a href="record-sale.html" class="buy-btn">Record Sale</a>
+    </div>
+
+    <!-- SIM Card 3 -->
+    <div class="sim-card">
+      <img src="./images/mtn-sim3.jpg" alt="MTN SIM 3">
+      <h3>MTN SIM — Business</h3>
+      <p>₦1,000 — Business plan + bonus airtime.</p>
+      <a href="record-sale.html" class="buy-btn">Record Sale</a>
+    </div>
+
+    <!-- SIM Card 4 -->
+    <div class="sim-card">
+      <img src="./images/mtn-sim4.jpg" alt="MTN SIM 4">
+      <h3>MTN SIM — Data Pack</h3>
+      <p>₦1,200 — Comes with 5GB free data.</p>
+     <a href="record-sale.html" class="buy-btn">Record Sale</a>
+    </div>
+  </section>
+</main>
+
+
+<!-- Sell modal -->
+<div id="sellModal" class="modal hidden">
+  <div class="modal-content receipt-modal">
+    <h3>Record Sale</h3>
+    <form id="sellForm">
+      <label>Customer Name<input type="text" id="modalCust" required></label>
+      <label>SIM Number<input type="text" id="modalSimNum" required></label>
+      <label>Amount<input type="number" id="modalAmount" required></label>
+      <button type="submit">Save Sale</button>
+      <button type="button" id="cancelSell">Cancel</button>
+    </form>
+  </div>
+</div>
+
+<!-- Receipt preview modal -->
+<div id="receiptModal" class="modal hidden">
+  <div class="modal-content receipt-content">
+    <div id="receiptInner"></div>
+    <div style="margin-top:12px">
+      <button id="printReceipt">Print Receipt</button>
+      <button id="closeReceipt">Close</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="foot">
+    <div class="brand">
+      <img src="images/LOGO1.png" alt="NIN & SIM Logo" class="footer-logo">
+      <strong>NIN & SIM Registrations</strong>
+      <p>Connecting Identities • Empowering Communication</p>
+    </div>
+
+    <div>
+      <strong>Services</strong>
+      <p>
+        <a href="mtn-sim.html">MTN SIM</a><br>
+        <a href="airtel-sim.html">Airtel SIM</a><br>
+        <a href="glo-sim.html">Glo SIM</a><br>
+        <a href="9mobile-sim.html">9mobile SIM</a><br>
+        <a href="nin.html">NIN Registration</a><br>
+        <a href="sim-swap.html">SIM Swap</a>
+      </p>
+    </div>
+
+    <div>
+      <strong>Company</strong>
+      <p>
+        <a href="index.html">Home</a><br>
+        <a href="about.html">About</a><br>
+        <a href="contact.html">Contact</a><br>
+        <a href="login.html">Customer Login</a><br>
+        <a href="staff-login.html">Staff Portal</a>
+      </p>
+    </div>
+
+    <div class="social">
+      <strong>Connect with Us</strong>
+      <p>
+        <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://wa.me/2348034141117" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © <span id="year"></span> NIN & SIM Registrations. All rights reserved.
+  </div>
+</footer>
+<script src="./Js/mtn-sim.js"></script>
+</body>
+</html>
